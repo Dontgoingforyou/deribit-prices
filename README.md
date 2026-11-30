@@ -10,22 +10,14 @@
 
 ```bash
 cp .env.example .env
-docker compose up --build
+make up
 ```
 
 API: http://localhost:8000 , описание методов: http://localhost:8000/docs .
 
-Перед uvicorn и Celery выполняется `alembic upgrade head`. Остановка:
+Перед uvicorn и Celery выполняется `alembic upgrade head`. Остановка: `make down`.
 
-```bash
-docker compose down
-```
-
-Порт базы снаружи закрыт. Первая запись появляется в течение минуты. Разовый сбор:
-
-```bash
-docker compose exec worker celery -A app.infrastructure.celery.app:celery_app call fetch_index_prices
-```
+Порт базы снаружи закрыт. Первая запись появляется в течение минуты. Разовый сбор: `make fetch`.
 
 Переменные: `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `RABBITMQ_USER`, `RABBITMQ_PASSWORD`, `DERIBIT_BASE_URL`, `DERIBIT_TIMEOUT_SECONDS`. Compose собирает из них `DATABASE_URL` и `CELERY_BROKER_URL`.
 
@@ -51,7 +43,7 @@ curl "http://localhost:8000/prices/history?ticker=btc_usd&from=1700000000&to=170
 python -m venv .venv
 . .venv/bin/activate
 pip install -e ".[dev]"
-pytest
+make test
 ```
 
 Тесты не поднимают PostgreSQL и не вызывают Deribit.
