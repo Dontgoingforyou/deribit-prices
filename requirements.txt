@@ -1,0 +1,8 @@
+aiohttp>=3.11
+alembic>=1.14
+celery>=5.4
+fastapi>=0.115
+psycopg[binary]>=3.2
+pydantic-settings>=2.6
+sqlalchemy>=2.0
+uvicorn>=0.32
